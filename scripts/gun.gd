@@ -1,0 +1,36 @@
+extends Area2D
+
+const BULLET = preload("res://scenes/bullet.tscn")
+@onready var shooting_point: Marker2D = $WeaponPivot/Pistol/ShootingPoint
+
+var target: CharacterBody2D
+
+func _physics_process(delta: float) -> void:
+	target = get_nearest_enemy()
+	if target:
+		look_at(target.global_position)
+
+func get_nearest_enemy() -> CharacterBody2D:
+	var nearest: CharacterBody2D = null
+	var nearest_distance_squared : float = INF
+
+	for body in get_overlapping_bodies().filter(func(body) : return body is CharacterBody2D):
+		var enemy = body
+
+		var distance_squared := global_position.distance_squared_to(enemy.global_position)
+		if distance_squared < nearest_distance_squared:
+			nearest = enemy
+			nearest_distance_squared = distance_squared
+
+	return nearest
+
+func shoot() -> void:
+	if target:
+		var new_bullet = BULLET.instantiate()
+		get_tree().current_scene.add_child(new_bullet)
+		new_bullet.global_position = shooting_point.global_position
+		new_bullet.rotation = shooting_point.global_rotation
+
+
+func _on_timer_timeout() -> void:
+	shoot()

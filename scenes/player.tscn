@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bls7e03uednrc"]
+
+[ext_resource type="PackedScene" uid="uid://pbmyh1qru7p" path="res://characters/happy_boo/happy_boo.tscn" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://cl7eih8r8h1m0" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="PackedScene" uid="uid://chi0wun4m5ssk" path="res://scenes/gun.tscn" id="3_qhqgy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8sj36"]
+radius = 27.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y25gk"]
+radius = 35.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dqkch"]
+bg_color = Color(0.15294118, 0.16862746, 0.1882353, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qhqgy"]
+bg_color = Color(1, 0.32731742, 0.3883032, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Player" type="CharacterBody2D" unique_id=1925846390]
+motion_mode = 1
+script = ExtResource("1_g2els")
+
+[node name="HappyBoo" parent="." unique_id=1091727253 instance=ExtResource("1_3vyb7")]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=230831437]
+shape = SubResource("CircleShape2D_8sj36")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1160771188]
+
+[node name="Gun" parent="." unique_id=979451327 instance=ExtResource("3_qhqgy")]
+position = Vector2(0, -21)
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1742920656]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=730022543]
+shape = SubResource("CircleShape2D_y25gk")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1114749201]
+offset_left = -81.0
+offset_top = -130.0
+offset_right = 82.0
+offset_bottom = -103.0
+theme_override_styles/background = SubResource("StyleBoxFlat_dqkch")
+theme_override_styles/fill = SubResource("StyleBoxFlat_qhqgy")
+value = 46.52
+show_percentage = false

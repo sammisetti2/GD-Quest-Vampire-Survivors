@@ -1,0 +1,22 @@
+extends Node2D
+
+const MOB_SCENE = preload("res://scenes/mob.tscn")
+@onready var path_follow_2d: PathFollow2D = %PathFollow2D
+@onready var mobs: Node2D = $Mobs
+@onready var game_over: CanvasLayer = $GameOver
+
+func spawn_mob() -> void:
+	var new_mob = MOB_SCENE.instantiate()
+	path_follow_2d.progress_ratio = randf()
+	mobs.add_child(new_mob)
+	new_mob.global_position = path_follow_2d.global_position
+
+
+func _on_timer_timeout() -> void:
+	#spawn_mob()
+	pass
+
+
+func _on_player_game_over() -> void:
+	game_over.show()
+	get_tree().paused = true
