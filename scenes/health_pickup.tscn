@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://ct3au3n44lw3k"]
+
+[ext_resource type="Script" uid="uid://bwgc44wnx72kx" path="res://scripts/health_pickup.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bp4n0yy7c4wbv" path="res://health_pickup/heart.png" id="2_heart"]
+[ext_resource type="Texture2D" uid="uid://dk5b8a84a6n2h" path="res://characters/ground_shadow.png" id="3_shadow"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pickup"]
+radius = 26.0
+
+[node name="HealthPickup" type="Area2D" unique_id=1240500001]
+collision_layer = 4
+script = ExtResource("1_script")
+
+[node name="GroundShadow" type="Sprite2D" parent="." unique_id=1240500002]
+modulate = Color(0.898039, 0.878431, 0.831373, 1)
+z_index = -1
+z_as_relative = false
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_shadow")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1240500003]
+modulate = Color(1, 0.327317, 0.388303, 1)
+position = Vector2(0, -28)
+texture = ExtResource("2_heart")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1240500004]
+position = Vector2(0, -28)
+shape = SubResource("CircleShape2D_pickup")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

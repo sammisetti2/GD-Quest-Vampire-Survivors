@@ -28,8 +28,8 @@ func shoot() -> void:
 	if target:
 		var new_bullet = BULLET.instantiate()
 		get_tree().current_scene.add_child(new_bullet)
-		new_bullet.global_position = shooting_point.global_position
-		new_bullet.rotation = shooting_point.global_rotation
+		new_bullet.global_position = global_position
+		new_bullet.global_rotation = (target.global_position - global_position).angle()
 
 
 func _on_timer_timeout() -> void:

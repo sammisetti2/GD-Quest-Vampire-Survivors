@@ -4,12 +4,18 @@ extends CharacterBody2D
 @onready var hurtbox: Area2D = $Hurtbox
 @onready var progress_bar: ProgressBar = $ProgressBar
 
-var health: float = 100.0
+const MAX_HEALTH: float = 100.0
 const DAMAGE_RATE: float = 5.0
+
+var health: float = MAX_HEALTH
 
 signal game_over
 
 func _ready() -> void:
+	progress_bar.value = health
+
+func heal(amount: float) -> void:
+	health = min(health + amount, MAX_HEALTH)
 	progress_bar.value = health
 
 func _physics_process(delta: float) -> void:
@@ -26,7 +32,6 @@ func _physics_process(delta: float) -> void:
 	if overlapping_bodies.size() > 0:
 		health -= DAMAGE_RATE * overlapping_bodies.size() * delta
 		progress_bar.value = health
-		print(health)
 		if health <= 0:
 			emit_signal("game_over")
 	
