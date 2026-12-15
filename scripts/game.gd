@@ -13,8 +13,7 @@ func spawn_mob() -> void:
 
 
 func _on_timer_timeout() -> void:
-	#spawn_mob()
-	pass
+	spawn_mob()
 
 
 func _on_player_game_over() -> void:

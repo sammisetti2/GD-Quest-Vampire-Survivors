@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bls7e03uednrc" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://cd8sor4683qdp" path="res://scenes/tree.tscn" id="2_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://b7kfwjamnw1tb" path="res://scenes/mob.tscn" id="3_lnu2h"]
-[ext_resource type="PackedScene" path="res://scenes/health_pickup.tscn" id="4_pickup"]
+[ext_resource type="PackedScene" uid="uid://ct3au3n44lw3k" path="res://scenes/health_pickup.tscn" id="4_pickup"]
 
 [sub_resource type="Curve2D" id="Curve2D_lnu2h"]
 _data = {
