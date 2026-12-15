@@ -2,6 +2,7 @@ extends Area2D
 
 const BULLET = preload("res://scenes/bullet.tscn")
 @onready var shooting_point: Marker2D = $WeaponPivot/Pistol/ShootingPoint
+@onready var muzzle_flash: Node2D = $WeaponPivot/Pistol/ShootingPoint/MuzzleFlash
 
 var target: CharacterBody2D
 
@@ -38,6 +39,8 @@ func shoot() -> void:
 
 		new_bullet.global_position = spawn_position
 		new_bullet.global_rotation = (target.global_position - spawn_position).angle()
+
+		muzzle_flash.flash()
 
 
 func _on_timer_timeout() -> void:
