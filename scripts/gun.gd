@@ -28,8 +28,16 @@ func shoot() -> void:
 	if target:
 		var new_bullet = BULLET.instantiate()
 		get_tree().current_scene.add_child(new_bullet)
-		new_bullet.global_position = global_position
-		new_bullet.global_rotation = (target.global_position - global_position).angle()
+
+		var target_distance_squared := global_position.distance_squared_to(target.global_position)
+		var muzzle_distance_squared := global_position.distance_squared_to(shooting_point.global_position)
+
+		var spawn_position := shooting_point.global_position
+		if target_distance_squared < muzzle_distance_squared:
+			spawn_position = global_position
+
+		new_bullet.global_position = spawn_position
+		new_bullet.global_rotation = (target.global_position - spawn_position).angle()
 
 
 func _on_timer_timeout() -> void:
