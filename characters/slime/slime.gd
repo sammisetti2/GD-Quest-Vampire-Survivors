@@ -1,6 +1,6 @@
 extends Node2D
 
-@onready var animation_player: AnimationPlayer = %AnimationPlayer2D
+@onready var animation_player: AnimationPlayer = %AnimationPlayer
 
 
 func play_walk() -> void:

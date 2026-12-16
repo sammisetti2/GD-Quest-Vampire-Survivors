@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://luib1qdaqfam"]
 
+[ext_resource type="Texture2D" uid="uid://coon1w77o334i" path="res://pistol/pistol.png" id="1_ahhtf"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p57ef"]
 bg_color = Color(0.12156863, 0.14117648, 0.1882353, 0.92156863)
 border_width_left = 2
@@ -52,3 +54,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
 theme_override_styles/panel = SubResource("StyleBoxFlat_p57ef")
+
+[node name="Sprite2D" type="Sprite2D" parent="Slots/Slot 1" unique_id=353953240]
+position = Vector2(42, 37.950195)
+texture = ExtResource("1_ahhtf")
