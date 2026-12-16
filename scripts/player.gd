@@ -46,7 +46,7 @@ func check_damage(delta: float) -> void:
 			damage_taken.stop()
 			emit_signal("game_over")
 	elif overlapping_areas.size() > 0:
-		health -= 10
+		health -= 5 *delta
 		progress_bar.value = health
 		if not damage_taken.playing:
 			damage_taken.play()

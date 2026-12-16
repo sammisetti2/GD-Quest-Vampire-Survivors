@@ -42,3 +42,12 @@ func shoot() -> void:
 
 func _on_timer_timeout() -> void:
 	shoot()
+
+func take_damage() -> void:
+	health -= 1
+	snowman.play_hurt()
+	if health == 0:
+		queue_free()
+		#var smoke = SMOKE.instantiate()
+		#get_parent().add_child(smoke)
+		#smoke.global_position = global_position
