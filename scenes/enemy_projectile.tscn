@@ -17,3 +17,5 @@ color = Color(1, 0.49019608, 1, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=802896077]
 shape = SubResource("RectangleShape2D_66jwx")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

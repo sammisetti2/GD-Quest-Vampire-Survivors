@@ -35,7 +35,6 @@ func _physics_process(delta: float) -> void:
 
 func check_damage(delta: float) -> void:
 	var overlapping_bodies = hurtbox.get_overlapping_bodies()
-	var overlapping_areas = hurtbox.get_overlapping_areas()
 	
 	if overlapping_bodies.size() > 0:
 		health -= DAMAGE_RATE * overlapping_bodies.size() * delta
@@ -43,17 +42,19 @@ func check_damage(delta: float) -> void:
 		if not damage_taken.playing:
 			damage_taken.play()
 		if health <= 0:
-			damage_taken.stop()
-			emit_signal("game_over")
-	elif overlapping_areas.size() > 0:
-		health -= 5 *delta
-		progress_bar.value = health
-		if not damage_taken.playing:
-			damage_taken.play()
-		if health <= 0:
-			damage_taken.stop()
 			emit_signal("game_over")
 	elif damage_taken.playing:
 		damage_taken.stop()
+
+func take_damage() -> void:
+	health -= 10
+	progress_bar.value = health
+	if not damage_taken.playing:
+			damage_taken.play()
+	
+	if health <= 0:
+		emit_signal("game_over")
+	
+	
 	
 	
