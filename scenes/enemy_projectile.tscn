@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cxqmfmmu3u01k"]
+
+[ext_resource type="Script" uid="uid://baxo2u3lunyeb" path="res://scripts/enemy_projectile.gd" id="1_lofwd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_66jwx"]
+
+[node name="enemy_projectile" type="Area2D" unique_id=573713045]
+collision_layer = 2
+script = ExtResource("1_lofwd")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1916483522]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(1, 0.49019608, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=802896077]
+shape = SubResource("RectangleShape2D_66jwx")

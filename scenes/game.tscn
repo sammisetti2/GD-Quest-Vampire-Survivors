@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://ct3au3n44lw3k" path="res://scenes/health_pickup.tscn" id="4_pickup"]
 [ext_resource type="AudioStream" uid="uid://phny74ajmay" path="res://audio/call_to_adventure.ogg" id="5_music"]
 [ext_resource type="PackedScene" uid="uid://luib1qdaqfam" path="res://scenes/hud.tscn" id="7_u5sy4"]
+[ext_resource type="PackedScene" uid="uid://bxc14pgjlueco" path="res://scenes/snowman_mob.tscn" id="8_gee14"]
 
 [sub_resource type="Curve2D" id="Curve2D_lnu2h"]
 _data = {
@@ -54,6 +55,7 @@ position = Vector2(1556, 556)
 position = Vector2(1216, 370)
 
 [node name="Player" parent="." unique_id=1925846390 instance=ExtResource("1_uwrxv")]
+unique_name_in_owner = true
 position = Vector2(948, 591)
 
 [node name="Path2D" type="Path2D" parent="Player" unique_id=1826386064]
@@ -136,6 +138,9 @@ autoplay = true
 layer = 5
 
 [node name="HUD" parent="HUDLayer" unique_id=1792695553 instance=ExtResource("7_u5sy4")]
+
+[node name="Snowman Mob" parent="." unique_id=1840678524 instance=ExtResource("8_gee14")]
+position = Vector2(814, 227)
 
 [connection signal="game_over" from="Player" to="." method="_on_player_game_over"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

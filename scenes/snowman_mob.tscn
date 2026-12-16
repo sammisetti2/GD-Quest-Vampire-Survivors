@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bxc14pgjlueco"]
+
+[ext_resource type="PackedScene" uid="uid://5giskjecvd3d" path="res://characters/snowman/snowman.tscn" id="1_6tu5i"]
+[ext_resource type="Script" uid="uid://djhkbvm73ttb7" path="res://scripts/snowman_mob.gd" id="1_sku6i"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ma4te"]
+radius = 45.0
+
+[node name="Snowman Mob" type="CharacterBody2D" unique_id=1840678524]
+script = ExtResource("1_sku6i")
+
+[node name="Snowman" parent="." unique_id=1218384355 instance=ExtResource("1_6tu5i")]
+unique_name_in_owner = true
+scale = Vector2(0.5, 0.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1954370119]
+position = Vector2(-2, -40)
+shape = SubResource("CircleShape2D_ma4te")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=554449595]
+position = Vector2(49, -58)
+
+[node name="Timer" type="Timer" parent="." unique_id=1003620998]
+wait_time = 0.5
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
