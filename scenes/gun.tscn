@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://jkgc3d6ehelg" path="res://scripts/gun.gd" id="1_og67c"]
 [ext_resource type="Texture2D" uid="uid://coon1w77o334i" path="res://pistol/pistol.png" id="1_x77fm"]
 [ext_resource type="PackedScene" uid="uid://c1b2kbuq1if08" path="res://pistol/muzzle_flash/muzzle_flash.tscn" id="2_muzzle"]
+[ext_resource type="AudioStream" uid="uid://bsl2rby08gllb" path="res://audio/gun_shot.ogg" id="3_gunshot"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lnu2h"]
 radius = 611.39594
@@ -26,6 +27,10 @@ position = Vector2(26, -11)
 
 [node name="MuzzleFlash" parent="WeaponPivot/Pistol/ShootingPoint" unique_id=1628795163 instance=ExtResource("2_muzzle")]
 visible = false
+
+[node name="GunShootSound" type="AudioStreamPlayer2D" parent="WeaponPivot/Pistol" unique_id=467846599]
+stream = ExtResource("3_gunshot")
+volume_db = -4.0
 
 [node name="Timer" type="Timer" parent="." unique_id=978789533]
 autostart = true

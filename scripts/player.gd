@@ -3,6 +3,7 @@ extends CharacterBody2D
 @onready var happy_boo: Node2D = %HappyBoo
 @onready var hurtbox: Area2D = $Hurtbox
 @onready var progress_bar: ProgressBar = $ProgressBar
+@onready var damage_taken: AudioStreamPlayer2D = $DamageTaken
 
 const MAX_HEALTH: float = 100.0
 const DAMAGE_RATE: float = 5.0
@@ -32,7 +33,12 @@ func _physics_process(delta: float) -> void:
 	if overlapping_bodies.size() > 0:
 		health -= DAMAGE_RATE * overlapping_bodies.size() * delta
 		progress_bar.value = health
+		if not damage_taken.playing:
+			damage_taken.play()
 		if health <= 0:
+			damage_taken.stop()
 			emit_signal("game_over")
+	elif damage_taken.playing:
+		damage_taken.stop()
 	
 	

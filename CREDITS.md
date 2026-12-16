@@ -4,3 +4,12 @@
 
 - **GDQuest** — Happy Boo, Slime, Pine Tree, Pistol, projectile, smoke, and ground shadow, from the *Your First 2D Game With Godot 4* asset pack. Licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Source: https://www.gdquest.com/tutorial/godot/2d/first-2d-game-godot-4/ (license details: https://github.com/gdquest-demos/getting-started-with-godot-4/blob/main/LICENSE).
 - **Kenney** — Heart pickup (`suit_hearts`) from the [Board Game Icons](https://kenney.nl/assets/board-game-icons) pack. Licensed under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The pack's license is also included at `health_pickup/LICENSE.txt`.
+
+## Music
+
+- **Kevin MacLeod** (incompetech.com) — "Call to Adventure" (`audio/call_to_adventure.ogg`, trimmed from the original MP3). Licensed under [Creative Commons: By Attribution 4.0 License](https://creativecommons.org/licenses/by/4.0/). Source: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Call%20to%20Adventure.mp3
+
+## Sound Effects
+
+- **rubberduck** — Gunshot (`shot_01.ogg` from the [25 CC0 bang / firework SFX](https://opengameart.org/content/25-cc0-bang-firework-sfx) pack, saved as `audio/gun_shot.ogg`). Licensed under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+- **rubberduck** — Continuous damage loop (`loop_bubbles_02.ogg` from the [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) pack, saved as `audio/damage_taken.ogg`). Licensed under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
