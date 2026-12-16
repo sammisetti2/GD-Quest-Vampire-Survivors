@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://b7kfwjamnw1tb" path="res://scenes/mob.tscn" id="3_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://ct3au3n44lw3k" path="res://scenes/health_pickup.tscn" id="4_pickup"]
 [ext_resource type="AudioStream" uid="uid://phny74ajmay" path="res://audio/call_to_adventure.ogg" id="5_music"]
+[ext_resource type="PackedScene" uid="uid://luib1qdaqfam" path="res://scenes/hud.tscn" id="7_u5sy4"]
 
 [sub_resource type="Curve2D" id="Curve2D_lnu2h"]
 _data = {
@@ -98,6 +99,7 @@ position = Vector2(850, 900)
 autostart = true
 
 [node name="GameOver" type="CanvasLayer" parent="." unique_id=1716863119]
+layer = 10
 visible = false
 
 [node name="ColorRect" type="ColorRect" parent="GameOver" unique_id=1510485549]
@@ -129,6 +131,11 @@ process_mode = 3
 stream = ExtResource("5_music")
 volume_db = -8.0
 autoplay = true
+
+[node name="HUDLayer" type="CanvasLayer" parent="." unique_id=1892504513]
+layer = 5
+
+[node name="HUD" parent="HUDLayer" unique_id=1792695553 instance=ExtResource("7_u5sy4")]
 
 [connection signal="game_over" from="Player" to="." method="_on_player_game_over"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
