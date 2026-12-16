@@ -28,6 +28,11 @@ func _physics_process(delta: float) -> void:
 		happy_boo.play_idle_animation()
 	move_and_slide()
 	
+	check_damage(delta)
+	
+	
+
+func check_damage(delta: float) -> void:
 	var overlapping_bodies = hurtbox.get_overlapping_bodies()
 	
 	if overlapping_bodies.size() > 0:
