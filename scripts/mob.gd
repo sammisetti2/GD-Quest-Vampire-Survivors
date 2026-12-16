@@ -11,6 +11,7 @@ var health: int = 3
 
 const speed: float = 200
 
+
 func _ready() -> void:
 	slime.play_walk()
 

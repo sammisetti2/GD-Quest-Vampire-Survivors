@@ -4,6 +4,7 @@ extends Area2D
 
 @onready var sprite: Sprite2D = $Sprite2D
 
+
 func _ready() -> void:
 	var tween := create_tween().set_loops()
 	tween.tween_property(sprite, "position:y", -36.0, 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)

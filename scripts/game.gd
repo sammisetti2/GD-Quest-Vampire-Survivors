@@ -5,6 +5,7 @@ const MOB_SCENE = preload("res://scenes/mob.tscn")
 @onready var mobs: Node2D = $Mobs
 @onready var game_over: CanvasLayer = $GameOver
 
+
 func spawn_mob() -> void:
 	var new_mob = MOB_SCENE.instantiate()
 	path_follow_2d.progress_ratio = randf()

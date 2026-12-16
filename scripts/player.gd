@@ -12,6 +12,7 @@ var health: float = MAX_HEALTH
 
 signal game_over
 
+
 func _ready() -> void:
 	progress_bar.value = health
 

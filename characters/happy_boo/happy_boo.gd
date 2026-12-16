@@ -1,9 +1,11 @@
 extends Node2D
 
-
-func play_idle_animation():
-	%AnimationPlayer.play("idle")
+@onready var animation_player: AnimationPlayer = %AnimationPlayer
 
 
-func play_walk_animation():
-	%AnimationPlayer.play("walk")
+func play_idle_animation() -> void:
+	animation_player.play("idle")
+
+
+func play_walk_animation() -> void:
+	animation_player.play("walk")

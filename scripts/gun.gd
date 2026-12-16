@@ -7,6 +7,7 @@ const BULLET = preload("res://scenes/bullet.tscn")
 
 var target: CharacterBody2D
 
+
 func _physics_process(delta: float) -> void:
 	target = get_nearest_enemy()
 	if target:
