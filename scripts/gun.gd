@@ -40,6 +40,8 @@ func shoot() -> void:
 			spawn_position = global_position
 
 		new_bullet.global_position = spawn_position
+		#getting angle between direction vector from shooting point to target_position and x-axis
+		#this is more accurate than rotation of gun which is offset
 		new_bullet.global_rotation = (target.global_position - spawn_position).angle()
 		
 		gun_shoot_sound.play()
