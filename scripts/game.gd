@@ -15,9 +15,14 @@ func spawn_mob() -> void:
 	new_mob.global_position = path_follow_2d.global_position
 
 func spawn_snowman() -> void:
+	#instantiating object from preloaded resource
+	#adding it to scenetree
 	var new_snowman = SNOWMAN_SCENE.instantiate()
-	path_follow_2d.progress_ratio = randf()
 	mobs.add_child(new_snowman)
+	
+	#getting a random point on the path2d
+	#setting global position of new object on that position on path2d
+	path_follow_2d.progress_ratio = randf()
 	new_snowman.global_position = path_follow_2d.global_position
 
 func _on_timer_timeout() -> void:
