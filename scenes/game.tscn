@@ -9,7 +9,7 @@
 
 [sub_resource type="Curve2D" id="Curve2D_lnu2h"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -36, -61, 0, 0, 0, 0, 2038, -82, 0, 0, 0, 0, 2050, 1150, 0, 0, 0, 0, -45, 1126, 0, 0, 0, 0, -36, -60)
+"points": PackedVector2Array(0, 0, 0, 0, -119, -99, 0, 0, 0, 0, 2126, -157, 0, 0, 0, 0, 2099, 1265, 0, 0, 0, 0, -90, 1248, 0, 0, 0, 0, -119, -89)
 }
 point_count = 5
 
@@ -65,8 +65,8 @@ curve = SubResource("Curve2D_lnu2h")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="Player/Path2D" unique_id=1026247749]
 unique_name_in_owner = true
-position = Vector2(-36, -61)
-rotation = -0.010125016
+position = Vector2(-119, -99)
+rotation = -0.025829446
 
 [node name="Mobs" type="Node2D" parent="." unique_id=2002377224]
 y_sort_enabled = true
@@ -88,7 +88,7 @@ wait_time = 3.0
 autostart = true
 
 [node name="SurvivalTimer" type="Timer" parent="." unique_id=1716863123]
-wait_time = 600.0
+wait_time = 300.0
 one_shot = true
 autostart = true
 
@@ -155,7 +155,7 @@ layer = 5
 [node name="HUD" parent="HUDLayer" unique_id=1792695553 instance=ExtResource("7_u5sy4")]
 
 [node name="SnowmanSpawnTimer" type="Timer" parent="." unique_id=1304945410]
-wait_time = 10.0
+wait_time = 30.0
 autostart = true
 
 [connection signal="game_over" from="Player" to="." method="_on_player_game_over"]

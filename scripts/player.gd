@@ -23,11 +23,27 @@ var experience_to_next_level: int = EXPERIENCE_PER_LEVEL
 func _ready() -> void:
 	progress_bar.value = health
 
+func _process(delta: float) -> void:
+	passive_health_regen(delta)
+	
+func _physics_process(delta: float) -> void:
+	var direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	velocity = direction * 400
+	if direction != Vector2.ZERO:
+		happy_boo.play_walk_animation()
+	else:
+		happy_boo.play_idle_animation()
+	move_and_slide()
+	
+	check_damage(delta)
 
 func heal(amount: float) -> void:
 	health = min(health + amount, MAX_HEALTH)
 	progress_bar.value = health
 
+func passive_health_regen(delta: float) -> void:
+	health = min(health + 0.5 * delta, 100)
+	progress_bar.value = health
 
 func add_experience(amount: int) -> void:
 	if level >= MAX_LEVEL:
@@ -46,16 +62,7 @@ func add_experience(amount: int) -> void:
 
 	experience_changed.emit(experience, experience_to_next_level, level)
 
-func _physics_process(delta: float) -> void:
-	var direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	velocity = direction * 400
-	if direction != Vector2.ZERO:
-		happy_boo.play_walk_animation()
-	else:
-		happy_boo.play_idle_animation()
-	move_and_slide()
-	
-	check_damage(delta)
+
 	
 	
 
