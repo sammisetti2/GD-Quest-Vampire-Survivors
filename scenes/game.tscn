@@ -3,11 +3,9 @@
 [ext_resource type="Script" uid="uid://c3hdf6jp7tddl" path="res://scripts/game.gd" id="1_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://bls7e03uednrc" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://cd8sor4683qdp" path="res://scenes/tree.tscn" id="2_yqjtg"]
-[ext_resource type="PackedScene" uid="uid://b7kfwjamnw1tb" path="res://scenes/mob.tscn" id="3_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://ct3au3n44lw3k" path="res://scenes/health_pickup.tscn" id="4_pickup"]
 [ext_resource type="AudioStream" uid="uid://phny74ajmay" path="res://audio/call_to_adventure.ogg" id="5_music"]
 [ext_resource type="PackedScene" uid="uid://luib1qdaqfam" path="res://scenes/hud.tscn" id="7_u5sy4"]
-[ext_resource type="PackedScene" uid="uid://bxc14pgjlueco" path="res://scenes/snowman_mob.tscn" id="8_gee14"]
 
 [sub_resource type="Curve2D" id="Curve2D_lnu2h"]
 _data = {
@@ -73,21 +71,6 @@ rotation = -0.010125016
 [node name="Mobs" type="Node2D" parent="." unique_id=2002377224]
 y_sort_enabled = true
 
-[node name="Mob" parent="Mobs" unique_id=536960845 instance=ExtResource("3_lnu2h")]
-position = Vector2(605, 282)
-
-[node name="Mob2" parent="Mobs" unique_id=2067621617 instance=ExtResource("3_lnu2h")]
-position = Vector2(964, 284)
-
-[node name="Mob3" parent="Mobs" unique_id=382825152 instance=ExtResource("3_lnu2h")]
-position = Vector2(474, 471)
-
-[node name="Mob4" parent="Mobs" unique_id=1205634447 instance=ExtResource("3_lnu2h")]
-position = Vector2(837, 837)
-
-[node name="Mob5" parent="Mobs" unique_id=1664206200 instance=ExtResource("3_lnu2h")]
-position = Vector2(1320, 828)
-
 [node name="Pickups" type="Node2D" parent="." unique_id=1240500010]
 y_sort_enabled = true
 
@@ -101,35 +84,64 @@ position = Vector2(1200, 700)
 position = Vector2(850, 900)
 
 [node name="MobSpawnTimer" type="Timer" parent="." unique_id=422290423]
+wait_time = 3.0
 autostart = true
 
-[node name="GameOver" type="CanvasLayer" parent="." unique_id=1716863119]
+[node name="SurvivalTimer" type="Timer" parent="." unique_id=1716863123]
+wait_time = 600.0
+one_shot = true
+autostart = true
+
+[node name="EndScreen" type="CanvasLayer" parent="." unique_id=1716863119]
+process_mode = 3
 layer = 10
 visible = false
 
-[node name="ColorRect" type="ColorRect" parent="GameOver" unique_id=1510485549]
+[node name="ColorRect" type="ColorRect" parent="EndScreen" unique_id=1510485549]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.54901963)
+color = Color(0, 0, 0, 0.72156864)
 
-[node name="Label" type="Label" parent="GameOver/ColorRect" unique_id=48302418]
+[node name="Center" type="VBoxContainer" parent="EndScreen/ColorRect" unique_id=1716863120]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -43.5
-offset_top = -11.5
-offset_right = 43.5
-offset_bottom = 11.5
+offset_left = -400.0
+offset_top = -220.0
+offset_right = 400.0
+offset_bottom = 220.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 134
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="EndTitle" type="Label" parent="EndScreen/ColorRect/Center" unique_id=48302418]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 112
 text = "Game Over"
+horizontal_alignment = 1
+
+[node name="EndStats" type="Label" parent="EndScreen/ColorRect/Center" unique_id=1716863121]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Survived 00:00"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="EndScreen/ColorRect/Center" unique_id=1716863122]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 40
+text = "Restart"
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1425837901]
 process_mode = 3
@@ -142,12 +154,12 @@ layer = 5
 
 [node name="HUD" parent="HUDLayer" unique_id=1792695553 instance=ExtResource("7_u5sy4")]
 
-[node name="Snowman Mob" parent="." unique_id=1840678524 instance=ExtResource("8_gee14")]
-position = Vector2(814, 227)
-
 [node name="SnowmanSpawnTimer" type="Timer" parent="." unique_id=1304945410]
 wait_time = 10.0
+autostart = true
 
 [connection signal="game_over" from="Player" to="." method="_on_player_game_over"]
 [connection signal="timeout" from="MobSpawnTimer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="SurvivalTimer" to="." method="_on_survival_timer_timeout"]
+[connection signal="pressed" from="EndScreen/ColorRect/Center/RestartButton" to="." method="_on_restart_button_pressed"]
 [connection signal="timeout" from="SnowmanSpawnTimer" to="." method="_on_snowman_spawn_timer_timeout"]

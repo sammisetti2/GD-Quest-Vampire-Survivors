@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cxqmfmmu3u01k"]
 
 [ext_resource type="Script" uid="uid://baxo2u3lunyeb" path="res://scripts/enemy_projectile.gd" id="1_lofwd"]
+[ext_resource type="Texture2D" uid="uid://bhjxl74avxi33" path="res://snowball/snowball.png" id="2_snowball"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_66jwx"]
 
@@ -8,12 +9,10 @@
 collision_layer = 2
 script = ExtResource("1_lofwd")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1916483522]
-offset_left = -10.0
-offset_top = -10.0
-offset_right = 10.0
-offset_bottom = 10.0
-color = Color(1, 0.49019608, 1, 1)
+[node name="Snowball" type="Sprite2D" parent="." unique_id=1916483522]
+texture_filter = 1
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_snowball")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=802896077]
 shape = SubResource("RectangleShape2D_66jwx")

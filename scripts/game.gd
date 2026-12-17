@@ -1,18 +1,42 @@
+class_name Game
 extends Node2D
 
 const MOB_SCENE = preload("res://scenes/mob.tscn")
 const SNOWMAN_SCENE = preload("res://scenes/snowman_mob.tscn")
+const EXPERIENCE_PICKUP_SCENE = preload("res://scenes/experience_pickup.tscn")
 
 @onready var path_follow_2d: PathFollow2D = %PathFollow2D
 @onready var mobs: Node2D = $Mobs
-@onready var game_over: CanvasLayer = $GameOver
+@onready var pickups: Node2D = $Pickups
+@onready var player: Player = $Player
+@onready var hud: GameHUD = $HUDLayer/HUD
+@onready var end_screen: CanvasLayer = $EndScreen
+@onready var end_title: Label = %EndTitle
+@onready var end_stats: Label = %EndStats
+@onready var restart_button: Button = %RestartButton
+@onready var survival_timer: Timer = $SurvivalTimer
+
+var _game_ended: bool = false
 
 
-func spawn_mob() -> void:
-	var new_mob = MOB_SCENE.instantiate()
-	path_follow_2d.progress_ratio = randf()
-	mobs.add_child(new_mob)
-	new_mob.global_position = path_follow_2d.global_position
+func _ready() -> void:
+	player.experience_changed.connect(hud.update_experience)
+	hud.update_experience(player.experience, player.experience_to_next_level, player.level)
+	hud.update_time_left(survival_timer.time_left)
+
+
+func _process(_delta: float) -> void:
+	if not _game_ended:
+		hud.update_time_left(survival_timer.time_left)
+
+
+func spawn_mob(number: int) -> void:
+	for i in range(number, 0, -1):
+		var new_mob = MOB_SCENE.instantiate()
+		path_follow_2d.progress_ratio = randf()
+		mobs.add_child(new_mob)
+		new_mob.global_position = path_follow_2d.global_position
+
 
 func spawn_snowman() -> void:
 	#instantiating object from preloaded resource
@@ -25,14 +49,62 @@ func spawn_snowman() -> void:
 	path_follow_2d.progress_ratio = randf()
 	new_snowman.global_position = path_follow_2d.global_position
 
+
+func spawn_experience_pickup(experience_position: Vector2, amount: int) -> void:
+	# Enemies can die inside a physics callback (for example, a bullet hit),
+	# so defer adding the pickup until physics queries finish flushing.
+	_spawn_experience_pickup.call_deferred(experience_position, amount)
+
+
+func _spawn_experience_pickup(experience_position: Vector2, amount: int) -> void:
+	var new_pickup := EXPERIENCE_PICKUP_SCENE.instantiate() as ExperiencePickup
+	new_pickup.experience_amount = amount
+	pickups.add_child(new_pickup)
+
+	var scatter := Vector2(randf_range(-20.0, 20.0), randf_range(-20.0, 20.0))
+	new_pickup.global_position = experience_position + scatter
+
+
 func _on_timer_timeout() -> void:
-	spawn_mob()
-
-
-func _on_player_game_over() -> void:
-	game_over.show()
-	get_tree().paused = true
+	spawn_mob(3)
 
 
 func _on_snowman_spawn_timer_timeout() -> void:
 	spawn_snowman()
+
+
+func _on_survival_timer_timeout() -> void:
+	_end_game(true)
+
+
+func _on_player_game_over() -> void:
+	_end_game(false)
+
+
+func _on_restart_button_pressed() -> void:
+	get_tree().paused = false
+	get_tree().reload_current_scene()
+
+
+func _end_game(won: bool) -> void:
+	if _game_ended:
+		return
+
+	_game_ended = true
+	var remaining_time := survival_timer.time_left
+	var survived_time := survival_timer.wait_time - remaining_time
+	survival_timer.stop()
+
+	hud.update_time_left(0.0 if won else remaining_time)
+
+	end_title.text = "You Survived!" if won else "Game Over"
+	end_title.modulate = Color(1.0, 0.85, 0.25) if won else Color(1.0, 0.4, 0.45)
+	end_stats.text = "Survived %s" % _format_time(survived_time)
+	end_screen.show()
+	restart_button.grab_focus()
+	get_tree().paused = true
+
+
+func _format_time(seconds: float) -> String:
+	var total_seconds := maxi(floori(seconds), 0)
+	return "%02d:%02d" % [total_seconds / 60, total_seconds % 60]

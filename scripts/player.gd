@@ -1,24 +1,50 @@
+class_name Player
 extends CharacterBody2D
- 
+
+signal game_over
+signal experience_changed(current: int, required: int, level: int)
+
+const MAX_HEALTH: float = 100.0
+const DAMAGE_RATE: float = 10.0
+const MAX_LEVEL: int = 10
+const EXPERIENCE_PER_LEVEL: int = 3
+
 @onready var happy_boo: Node2D = %HappyBoo
 @onready var hurtbox: Area2D = $Hurtbox
 @onready var progress_bar: ProgressBar = $ProgressBar
 @onready var damage_taken: AudioStreamPlayer2D = $DamageTaken
 
-const MAX_HEALTH: float = 100.0
-const DAMAGE_RATE: float = 5.0
-
 var health: float = MAX_HEALTH
-
-signal game_over
+var level: int = 1
+var experience: int = 0
+var experience_to_next_level: int = EXPERIENCE_PER_LEVEL
 
 
 func _ready() -> void:
 	progress_bar.value = health
 
+
 func heal(amount: float) -> void:
 	health = min(health + amount, MAX_HEALTH)
 	progress_bar.value = health
+
+
+func add_experience(amount: int) -> void:
+	if level >= MAX_LEVEL:
+		return
+
+	experience += amount
+
+	while experience >= experience_to_next_level and level < MAX_LEVEL:
+		experience -= experience_to_next_level
+		level += 1
+		if level >= MAX_LEVEL:
+			experience = 0
+			experience_to_next_level = 0
+		else:
+			experience_to_next_level = level * EXPERIENCE_PER_LEVEL
+
+	experience_changed.emit(experience, experience_to_next_level, level)
 
 func _physics_process(delta: float) -> void:
 	var direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")

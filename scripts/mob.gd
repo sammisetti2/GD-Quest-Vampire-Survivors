@@ -7,7 +7,10 @@ extends CharacterBody2D
 
 const SMOKE = preload("uid://dhmhmrth6rdce")
 
+@export var experience_reward: int = 1
+
 var health: int = 2
+var _dead: bool = false
 
 const speed: float = 200
 
@@ -21,10 +24,27 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func take_damage() -> void:
+	if _dead:
+		return
+
 	health -= 1
 	slime.play_hurt()
-	if health == 0:
-		queue_free()
-		var smoke = SMOKE.instantiate()
-		get_parent().add_child(smoke)
-		smoke.global_position = global_position
+	if health <= 0:
+		_dead = true
+		_die()
+
+
+func _die() -> void:
+	_drop_experience()
+
+	var smoke = SMOKE.instantiate()
+	get_parent().add_child(smoke)
+	smoke.global_position = global_position
+
+	queue_free()
+
+
+func _drop_experience() -> void:
+	var game := get_tree().current_scene as Game
+	if game:
+		game.spawn_experience_pickup(global_position, experience_reward)
