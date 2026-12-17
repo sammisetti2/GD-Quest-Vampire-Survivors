@@ -27,7 +27,8 @@ func shoot() -> void:
 	# Predict where the player will be when the snowball arrives, so that
 	# simply running in a straight line no longer dodges the shot.
 	var time_of_flight: float = global_position.distance_to(player.global_position) / SNOWBALL_SPEED
-	var predicted_position: Vector2 = player.global_position + player.velocity * time_of_flight
+	var lead_weight = randf()
+	var predicted_position: Vector2 = player.global_position + player.velocity * time_of_flight * lead_weight
 
 	var direction: Vector2 = global_position.direction_to(predicted_position)
 

@@ -54,6 +54,9 @@ position = Vector2(1556, 556)
 [node name="Tree8" parent="Trees" unique_id=350143028 instance=ExtResource("2_yqjtg")]
 position = Vector2(1216, 370)
 
+[node name="Tree9" parent="Trees" unique_id=2121888882 instance=ExtResource("2_yqjtg")]
+position = Vector2(296, 1304)
+
 [node name="Player" parent="." unique_id=1925846390 instance=ExtResource("1_uwrxv")]
 unique_name_in_owner = true
 position = Vector2(948, 591)
@@ -97,7 +100,7 @@ position = Vector2(1200, 700)
 [node name="HealthPickup3" parent="Pickups" unique_id=1240500013 instance=ExtResource("4_pickup")]
 position = Vector2(850, 900)
 
-[node name="Timer" type="Timer" parent="." unique_id=422290423]
+[node name="MobSpawnTimer" type="Timer" parent="." unique_id=422290423]
 autostart = true
 
 [node name="GameOver" type="CanvasLayer" parent="." unique_id=1716863119]
@@ -142,5 +145,9 @@ layer = 5
 [node name="Snowman Mob" parent="." unique_id=1840678524 instance=ExtResource("8_gee14")]
 position = Vector2(814, 227)
 
+[node name="SnowmanSpawnTimer" type="Timer" parent="." unique_id=1304945410]
+wait_time = 10.0
+
 [connection signal="game_over" from="Player" to="." method="_on_player_game_over"]
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="MobSpawnTimer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="SnowmanSpawnTimer" to="." method="_on_snowman_spawn_timer_timeout"]

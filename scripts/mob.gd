@@ -7,7 +7,7 @@ extends CharacterBody2D
 
 const SMOKE = preload("uid://dhmhmrth6rdce")
 
-var health: int = 3
+var health: int = 2
 
 const speed: float = 200
 
