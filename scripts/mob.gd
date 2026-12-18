@@ -12,7 +12,7 @@ const SMOKE = preload("uid://dhmhmrth6rdce")
 var health: int = 2
 var _dead: bool = false
 
-const speed: float = 200
+const speed: float = 150
 
 
 func _ready() -> void:

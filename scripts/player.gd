@@ -14,6 +14,8 @@ const EXPERIENCE_PER_LEVEL: int = 3
 @onready var progress_bar: ProgressBar = $ProgressBar
 @onready var damage_taken: AudioStreamPlayer2D = $DamageTaken
 
+@export var Gun: Area2D
+
 var health: float = MAX_HEALTH
 var level: int = 1
 var experience: int = 0
@@ -54,6 +56,7 @@ func add_experience(amount: int) -> void:
 	while experience >= experience_to_next_level and level < MAX_LEVEL:
 		experience -= experience_to_next_level
 		level += 1
+		Gun.increase_fire_rate()
 		if level >= MAX_LEVEL:
 			experience = 0
 			experience_to_next_level = 0

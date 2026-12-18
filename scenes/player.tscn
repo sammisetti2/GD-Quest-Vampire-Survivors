@@ -25,9 +25,10 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="Player" type="CharacterBody2D" unique_id=1925846390]
+[node name="Player" type="CharacterBody2D" unique_id=1925846390 node_paths=PackedStringArray("Gun")]
 motion_mode = 1
 script = ExtResource("1_g2els")
+Gun = NodePath("Gun")
 
 [node name="HappyBoo" parent="." unique_id=1091727253 instance=ExtResource("1_3vyb7")]
 unique_name_in_owner = true

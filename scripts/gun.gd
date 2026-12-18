@@ -4,6 +4,7 @@ const BULLET = preload("res://scenes/bullet.tscn")
 @onready var shooting_point: Marker2D = $WeaponPivot/Pistol/ShootingPoint
 @onready var muzzle_flash: Node2D = $WeaponPivot/Pistol/ShootingPoint/MuzzleFlash
 @onready var gun_shoot_sound: AudioStreamPlayer2D = $WeaponPivot/Pistol/GunShootSound
+@onready var timer: Timer = $Timer
 
 var target: CharacterBody2D
 
@@ -47,6 +48,9 @@ func shoot() -> void:
 		gun_shoot_sound.play()
 		muzzle_flash.flash()
 
+func increase_fire_rate() -> void:
+	timer.wait_time -= 0.2
+	print(timer.wait_time)
 
 func _on_timer_timeout() -> void:
 	shoot()
