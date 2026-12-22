@@ -7,6 +7,8 @@ extends CharacterBody2D
 
 const SMOKE = preload("uid://dhmhmrth6rdce")
 
+const HEALTH_DROP_CHANCE: float = 0.15
+
 @export var experience_reward: int = 1
 
 var health: int = 2
@@ -35,14 +37,20 @@ func take_damage() -> void:
 
 
 func _die() -> void:
-	_drop_experience()
-
+	drop_health()
 	var smoke = SMOKE.instantiate()
 	get_parent().add_child(smoke)
 	smoke.global_position = global_position
 
 	queue_free()
 
+func drop_health() -> void:
+	var game := get_tree().current_scene as Game
+	if game:
+		if randf() < HEALTH_DROP_CHANCE:
+			game.spawn_health_pickup(global_position)
+		else:
+			game.spawn_experience_pickup(global_position, experience_reward)
 
 func _drop_experience() -> void:
 	var game := get_tree().current_scene as Game

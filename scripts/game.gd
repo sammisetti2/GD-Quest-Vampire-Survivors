@@ -4,6 +4,12 @@ extends Node2D
 const MOB_SCENE = preload("res://scenes/mob.tscn")
 const SNOWMAN_SCENE = preload("res://scenes/snowman_mob.tscn")
 const EXPERIENCE_PICKUP_SCENE = preload("res://scenes/experience_pickup.tscn")
+const HEALTH_PICKUP_SCENE = preload("res://scenes/health_pickup.tscn")
+
+const SNOWMAN_SPAWN_INTERVAL: float = 30.0
+const SNOWMAN_SPAWN_INTERVAL_STEP: float = 3.0
+const SNOWMAN_SPAWN_INTERVAL_MIN: float = 18.0
+const SNOWMAN_LEVELS_PER_STEP: int = 2
 
 @onready var path_follow_2d: PathFollow2D = %PathFollow2D
 @onready var mobs: Node2D = $Mobs
@@ -15,6 +21,7 @@ const EXPERIENCE_PICKUP_SCENE = preload("res://scenes/experience_pickup.tscn")
 @onready var end_stats: Label = %EndStats
 @onready var restart_button: Button = %RestartButton
 @onready var survival_timer: Timer = $SurvivalTimer
+@onready var snowman_spawn_timer: Timer = $SnowmanSpawnTimer
 
 var _game_ended: bool = false
 
@@ -22,6 +29,14 @@ var _game_ended: bool = false
 func _ready() -> void:
 	player.experience_changed.connect(hud.update_experience)
 	player.sword_cooldown_changed.connect(hud.update_sword_cooldown)
+	player.sword_unlocked_changed.connect(hud.set_sword_unlocked)
+	player.level_changed.connect(_on_player_level_changed)
+	player.sword_throw.cooldown_changed.connect(hud.update_sword_throw_cooldown)
+	player.sword_throw.unlocked_changed.connect(hud.set_sword_throw_unlocked)
+	player.sword_throw.combo_changed.connect(hud.set_sword_throw_combo)
+	hud.set_sword_unlocked(player.sword_spin.unlocked)
+	hud.set_sword_throw_unlocked(player.sword_throw.unlocked)
+	_apply_snowman_spawn_interval(player.level)
 	hud.update_experience(player.experience, player.experience_to_next_level, player.level)
 	hud.update_time_left(survival_timer.time_left)
 
@@ -66,12 +81,42 @@ func _spawn_experience_pickup(experience_position: Vector2, amount: int) -> void
 	new_pickup.global_position = experience_position + scatter
 
 
+func spawn_health_pickup(health_position: Vector2) -> void:
+	# Enemies can die inside a physics callback (for example, a bullet hit),
+	# so defer adding the pickup until physics queries finish flushing.
+	_spawn_health_pickup.call_deferred(health_position)
+
+
+func _spawn_health_pickup(health_position: Vector2) -> void:
+	var new_pickup := HEALTH_PICKUP_SCENE.instantiate() as Area2D
+	pickups.add_child(new_pickup)
+
+	var scatter := Vector2(randf_range(-20.0, 20.0), randf_range(-20.0, 20.0))
+	new_pickup.global_position = health_position + scatter
+
+
 func _on_timer_timeout() -> void:
 	spawn_mob(3)
 
 
 func _on_snowman_spawn_timer_timeout() -> void:
 	spawn_snowman()
+
+
+func _on_player_level_changed(new_level: int) -> void:
+	_apply_snowman_spawn_interval(new_level)
+
+
+func _apply_snowman_spawn_interval(level: int) -> void:
+	var interval := _snowman_spawn_interval(level)
+	snowman_spawn_timer.wait_time = interval
+	if not snowman_spawn_timer.is_stopped() and snowman_spawn_timer.time_left > interval:
+		snowman_spawn_timer.start(interval)
+
+
+func _snowman_spawn_interval(level: int) -> float:
+	var steps: int = maxi(level - 1, 0) / SNOWMAN_LEVELS_PER_STEP
+	return maxf(SNOWMAN_SPAWN_INTERVAL - SNOWMAN_SPAWN_INTERVAL_STEP * steps, SNOWMAN_SPAWN_INTERVAL_MIN)
 
 
 func _on_survival_timer_timeout() -> void:

@@ -2,6 +2,10 @@ class_name SwordSpin
 extends Node2D
 
 signal cooldown_changed(remaining: float, total: float)
+signal unlocked_changed(unlocked: bool)
+## Emitted whenever the whirlwind is successfully activated; the player uses
+## this to open the W combo ability's combo window.
+signal spin_activated
 
 ## Whirlwind ability: the blade orbits the spin center while slash arcs from
 ## Kenney's Particle Pack swirl around it. Every enemy inside the hitbox is
@@ -82,7 +86,9 @@ const ARC_FADE_OUT: float = 0.22
 const ARC_GROW: Vector2 = Vector2(0.9, 1.12)
 const HIT_INTERVAL: float = 0.25
 
-@export var cooldown: float = 4.0
+@export var unlock_level: int = 3
+@export var cooldown_at_unlock: float = 30.0
+@export var cooldown_at_max_level: float = 4.0
 @export var spin_duration: float = 0.5
 @export var spin_turns: float = 2.0
 
@@ -90,6 +96,8 @@ const HIT_INTERVAL: float = 0.25
 @onready var fx: Node2D = $Fx
 @onready var hitbox: Area2D = $Hitbox
 
+var cooldown: float = 0.0
+var unlocked: bool = false
 var _fx_arcs: Array[Sprite2D] = []
 var _hit_times: Dictionary = {}
 var _spin_elapsed: float = 0.0
@@ -99,6 +107,24 @@ var _cooldown_left: float = 0.0
 
 func _ready() -> void:
 	_build_fx_arcs()
+
+
+func apply_player_level(new_level: int, max_level: int) -> void:
+	var was_unlocked := unlocked
+	unlocked = new_level >= unlock_level
+
+	var level_span: int = maxi(max_level - unlock_level, 1)
+	var progress: float = clampf(float(new_level - unlock_level) / float(level_span), 0.0, 1.0)
+	cooldown = lerpf(cooldown_at_unlock, cooldown_at_max_level, progress)
+
+	if _cooldown_left > cooldown:
+		_cooldown_left = cooldown
+
+	if unlocked != was_unlocked:
+		unlocked_changed.emit(unlocked)
+
+	if _cooldown_left > 0.0:
+		cooldown_changed.emit(_cooldown_left, cooldown)
 
 
 func _process(delta: float) -> void:
@@ -137,7 +163,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func try_activate() -> bool:
-	if _spinning or _cooldown_left > 0.0:
+	if not unlocked or _spinning or _cooldown_left > 0.0:
 		return false
 
 	_spinning = true
@@ -151,6 +177,7 @@ func try_activate() -> bool:
 	hitbox.monitoring = true
 	_update_spin_visuals()
 	cooldown_changed.emit(_cooldown_left, cooldown)
+	spin_activated.emit()
 	return true
 
 

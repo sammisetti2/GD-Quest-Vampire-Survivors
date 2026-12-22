@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://c3hdf6jp7tddl" path="res://scripts/game.gd" id="1_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://bls7e03uednrc" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://cd8sor4683qdp" path="res://scenes/tree.tscn" id="2_yqjtg"]
-[ext_resource type="PackedScene" uid="uid://ct3au3n44lw3k" path="res://scenes/health_pickup.tscn" id="4_pickup"]
 [ext_resource type="AudioStream" uid="uid://phny74ajmay" path="res://audio/call_to_adventure.ogg" id="5_music"]
 [ext_resource type="PackedScene" uid="uid://luib1qdaqfam" path="res://scenes/hud.tscn" id="7_u5sy4"]
 
@@ -71,24 +70,15 @@ rotation = -0.025829446
 [node name="Mobs" type="Node2D" parent="." unique_id=2002377224]
 y_sort_enabled = true
 
-[node name="Pickups" type="Node2D" parent="." unique_id=1240500010]
+[node name="Pickups" type="Node2D" parent="." unique_id=1912234597]
 y_sort_enabled = true
-
-[node name="HealthPickup" parent="Pickups" unique_id=1240500011 instance=ExtResource("4_pickup")]
-position = Vector2(750, 470)
-
-[node name="HealthPickup2" parent="Pickups" unique_id=1240500012 instance=ExtResource("4_pickup")]
-position = Vector2(1200, 700)
-
-[node name="HealthPickup3" parent="Pickups" unique_id=1240500013 instance=ExtResource("4_pickup")]
-position = Vector2(850, 900)
 
 [node name="MobSpawnTimer" type="Timer" parent="." unique_id=422290423]
 wait_time = 3.0
 autostart = true
 
 [node name="SurvivalTimer" type="Timer" parent="." unique_id=1716863123]
-wait_time = 300.0
+wait_time = 600.0
 one_shot = true
 autostart = true
 

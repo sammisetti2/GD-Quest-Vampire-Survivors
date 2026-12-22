@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://chi0wun4m5ssk" path="res://scenes/gun.tscn" id="3_qhqgy"]
 [ext_resource type="AudioStream" uid="uid://dvkoj1hxjaqs8" path="res://audio/damage_taken.ogg" id="4_damage"]
 [ext_resource type="PackedScene" path="res://scenes/sword_spin.tscn" id="5_swordspin"]
+[ext_resource type="PackedScene" path="res://scenes/sword_throw.tscn" id="6_swordthrow"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8sj36"]
 radius = 27.0
@@ -65,3 +66,5 @@ volume_db = 4.0
 
 [node name="SwordSpin" parent="." instance=ExtResource("5_swordspin")]
 position = Vector2(0, -30)
+
+[node name="SwordThrow" parent="." instance=ExtResource("6_swordthrow")]

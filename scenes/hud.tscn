@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bpiealn4lp2xb" path="res://scripts/hud.gd" id="2_hud"]
 [ext_resource type="Texture2D" path="res://sword/short-sword.png" id="3_swordicon"]
 [ext_resource type="Shader" path="res://sword/cooldown_pie.gdshader" id="4_cooldownshader"]
+[ext_resource type="Texture2D" path="res://sword/long-sword.png" id="5_swordthrowicon"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p57ef"]
 bg_color = Color(0.12156863, 0.14117648, 0.1882353, 0.92156863)
@@ -47,6 +48,13 @@ shader_parameter/shade_color = Color(0.03, 0.04, 0.08, 0.72)
 shader_parameter/box_size = Vector2(92, 92)
 shader_parameter/corner_radius = 11.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cool_throw"]
+shader = ExtResource("4_cooldownshader")
+shader_parameter/remaining = 0.0
+shader_parameter/shade_color = Color(0.03, 0.04, 0.08, 0.72)
+shader_parameter/box_size = Vector2(92, 92)
+shader_parameter/corner_radius = 11.0
+
 [node name="HUD" type="Control" unique_id=1792695553]
 layout_mode = 3
 anchors_preset = 15
@@ -69,9 +77,9 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -92.0
+offset_left = -144.0
 offset_top = -94.95001
-offset_right = 92.0
+offset_right = 144.0
 offset_bottom = -54.950195
 grow_horizontal = 2
 grow_vertical = 0
@@ -136,7 +144,8 @@ text = "4.0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="KeyLabel" type="Label" parent="Slots/SwordSlot" unique_id=881204322]
+[node name="SwordKeyLabel" type="Label" parent="Slots/SwordSlot" unique_id=881204322]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = -3.0
 offset_top = -4.0
@@ -148,6 +157,101 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 16
 text = "Q"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SwordLockLabel" type="Label" parent="Slots/SwordSlot" unique_id=881204323]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -6.0
+offset_top = 24.0
+offset_right = 86.0
+offset_bottom = 56.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.82, 0.86, 0.94, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 20
+text = "LV 3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SwordThrowSlot" type="Control" parent="Slots"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+mouse_filter = 2
+
+[node name="Background" type="Panel" parent="Slots/SwordThrowSlot"]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 88.0
+offset_bottom = 88.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_p57ef")
+
+[node name="SwordThrowIcon" type="Sprite2D" parent="Slots/SwordThrowSlot"]
+unique_name_in_owner = true
+position = Vector2(40, 40)
+rotation = 0.785398
+scale = Vector2(0.034, 0.034)
+texture = ExtResource("5_swordthrowicon")
+
+[node name="SwordThrowCooldownShade" type="ColorRect" parent="Slots/SwordThrowSlot"]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_cool_throw")
+layout_mode = 0
+offset_left = -6.0
+offset_top = -6.0
+offset_right = 86.0
+offset_bottom = 86.0
+mouse_filter = 2
+
+[node name="SwordThrowCooldownLabel" type="Label" parent="Slots/SwordThrowSlot"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 80.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "0.0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SwordThrowKeyLabel" type="Label" parent="Slots/SwordThrowSlot"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -3.0
+offset_top = -4.0
+offset_right = 21.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.82, 0.86, 0.94, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+text = "W"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SwordThrowLockLabel" type="Label" parent="Slots/SwordThrowSlot"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -6.0
+offset_top = 24.0
+offset_right = 86.0
+offset_bottom = 56.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.82, 0.86, 0.94, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 20
+text = "LV 7"
 horizontal_alignment = 1
 vertical_alignment = 1
 
