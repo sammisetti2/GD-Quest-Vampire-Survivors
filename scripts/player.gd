@@ -3,6 +3,7 @@ extends CharacterBody2D
 
 signal game_over
 signal experience_changed(current: int, required: int, level: int)
+signal sword_cooldown_changed(remaining: float, total: float)
 
 const MAX_HEALTH: float = 100.0
 const DAMAGE_RATE: float = 10.0
@@ -13,6 +14,7 @@ const EXPERIENCE_PER_LEVEL: int = 3
 @onready var hurtbox: Area2D = $Hurtbox
 @onready var progress_bar: ProgressBar = $ProgressBar
 @onready var damage_taken: AudioStreamPlayer2D = $DamageTaken
+@onready var sword_spin: SwordSpin = $SwordSpin
 
 @export var Gun: Area2D
 
@@ -24,6 +26,7 @@ var experience_to_next_level: int = EXPERIENCE_PER_LEVEL
 
 func _ready() -> void:
 	progress_bar.value = health
+	sword_spin.cooldown_changed.connect(_on_sword_spin_cooldown_changed)
 
 func _process(delta: float) -> void:
 	passive_health_regen(delta)
@@ -68,6 +71,10 @@ func add_experience(amount: int) -> void:
 
 	
 	
+
+func _on_sword_spin_cooldown_changed(remaining: float, total: float) -> void:
+	sword_cooldown_changed.emit(remaining, total)
+
 
 func check_damage(delta: float) -> void:
 	var overlapping_bodies = hurtbox.get_overlapping_bodies()

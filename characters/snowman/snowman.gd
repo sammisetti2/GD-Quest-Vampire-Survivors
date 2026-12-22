@@ -13,7 +13,8 @@ func play_walk() -> void:
 
 func play_hurt() -> void:
 	animated_sprite.play("hurt")
-	animated_sprite.animation_finished.connect(_on_hurt_finished, CONNECT_ONE_SHOT)
+	if not animated_sprite.animation_finished.is_connected(_on_hurt_finished):
+		animated_sprite.animation_finished.connect(_on_hurt_finished, CONNECT_ONE_SHOT)
 
 
 func play_attack() -> void:

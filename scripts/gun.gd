@@ -49,7 +49,7 @@ func shoot() -> void:
 		muzzle_flash.flash()
 
 func increase_fire_rate() -> void:
-	timer.wait_time -= 0.2
+	timer.wait_time -= 0.07
 	print(timer.wait_time)
 
 func _on_timer_timeout() -> void:

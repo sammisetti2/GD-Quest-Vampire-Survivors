@@ -21,6 +21,7 @@ var _game_ended: bool = false
 
 func _ready() -> void:
 	player.experience_changed.connect(hud.update_experience)
+	player.sword_cooldown_changed.connect(hud.update_sword_cooldown)
 	hud.update_experience(player.experience, player.experience_to_next_level, player.level)
 	hud.update_time_left(survival_timer.time_left)
 

@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/sword_spin.gd" id="1_spin"]
+[ext_resource type="Texture2D" path="res://sword/long-sword.png" id="2_sword"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hit"]
+radius = 240.0
+
+[node name="SwordSpin" type="Node2D"]
+script = ExtResource("1_spin")
+
+[node name="Fx" type="Node2D" parent="."]
+visible = false
+
+[node name="SwordPivot" type="Node2D" parent="."]
+visible = false
+
+[node name="Sword" type="Sprite2D" parent="SwordPivot"]
+position = Vector2(56, 0)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_sword")
+offset = Vector2(644, 0)
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("CircleShape2D_hit")

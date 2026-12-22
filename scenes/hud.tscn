@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://coon1w77o334i" path="res://pistol/pistol.png" id="1_ahhtf"]
 [ext_resource type="Script" uid="uid://bpiealn4lp2xb" path="res://scripts/hud.gd" id="2_hud"]
+[ext_resource type="Texture2D" path="res://sword/short-sword.png" id="3_swordicon"]
+[ext_resource type="Shader" path="res://sword/cooldown_pie.gdshader" id="4_cooldownshader"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p57ef"]
 bg_color = Color(0.12156863, 0.14117648, 0.1882353, 0.92156863)
@@ -38,6 +40,13 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cool"]
+shader = ExtResource("4_cooldownshader")
+shader_parameter/remaining = 0.0
+shader_parameter/shade_color = Color(0.03, 0.04, 0.08, 0.72)
+shader_parameter/box_size = Vector2(92, 92)
+shader_parameter/corner_radius = 11.0
+
 [node name="HUD" type="Control" unique_id=1792695553]
 layout_mode = 3
 anchors_preset = 15
@@ -60,14 +69,14 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -20.0
+offset_left = -92.0
 offset_top = -94.95001
-offset_right = 20.0
+offset_right = 92.0
 offset_bottom = -54.950195
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 24
 
 [node name="Slot 1" type="PanelContainer" parent="Slots" unique_id=203546789]
 custom_minimum_size = Vector2(80, 80)
@@ -79,6 +88,68 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_p57ef")
 [node name="Sprite2D" type="Sprite2D" parent="Slots/Slot 1" unique_id=353953240]
 position = Vector2(42, 37.950195)
 texture = ExtResource("1_ahhtf")
+
+[node name="SwordSlot" type="Control" parent="Slots" unique_id=881204317]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+mouse_filter = 2
+
+[node name="Background" type="Panel" parent="Slots/SwordSlot" unique_id=881204318]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 88.0
+offset_bottom = 88.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_p57ef")
+
+[node name="SwordIcon" type="Sprite2D" parent="Slots/SwordSlot" unique_id=881204319]
+unique_name_in_owner = true
+position = Vector2(40, 40)
+rotation = -0.785398
+scale = Vector2(0.042, 0.042)
+texture = ExtResource("3_swordicon")
+
+[node name="SwordCooldownShade" type="ColorRect" parent="Slots/SwordSlot" unique_id=881204320]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_cool")
+layout_mode = 0
+offset_left = -6.0
+offset_top = -6.0
+offset_right = 86.0
+offset_bottom = 86.0
+mouse_filter = 2
+
+[node name="SwordCooldownLabel" type="Label" parent="Slots/SwordSlot" unique_id=881204321]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 80.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "4.0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KeyLabel" type="Label" parent="Slots/SwordSlot" unique_id=881204322]
+layout_mode = 0
+offset_left = -3.0
+offset_top = -4.0
+offset_right = 21.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.82, 0.86, 0.94, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+text = "Q"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ExperienceBar" type="ProgressBar" parent="." unique_id=1716863124]
 unique_name_in_owner = true

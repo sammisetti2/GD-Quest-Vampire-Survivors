@@ -1,0 +1,11 @@
+Game Weapon - Long and Short Sword
+by bevouliin.com (Bevouliin)
+
+Source: https://opengameart.org/content/game-weapon-long-and-short-sword
+Files: long-sword.png, short-sword.png (originally packaged as "shot-sword.png")
+
+License: Creative Commons Zero (CC0 1.0)
+https://creativecommons.org/publicdomain/zero/1.0/
+
+This content is free to use in personal, educational and commercial projects.
+Attribution is not required.

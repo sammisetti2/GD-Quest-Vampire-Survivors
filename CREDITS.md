@@ -7,6 +7,8 @@
 - **Kenney** — Experience gem (`element_blue_diamond_glossy`) from the [Puzzle Game Art](https://kenney.nl/assets/puzzle-pack) pack. Licensed under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The pack's license is also included at `experience_pickup/LICENSE.txt`.
 - **alf0186** — Snowman projectile (`snowball/snowball.png`, "Snowball Pixel Art") from [OpenGameArt.org](https://opengameart.org/content/snowball-pixel-art). Licensed under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). License details are also included at `snowball/LICENSE.txt`.
 - **CraftPix.net** — Snowman enemy (`characters/snowman/`), sliced from the free *Xmas Snowball* sprite pack with `tools/slice_snowman.gd`. Licensed under [OGA-BY 3.0](https://opengameart.org/content/angry-snowman-sprite) (attribution required; commercial use allowed). Source: https://opengameart.org/content/angry-snowman-sprite (also distributed on craftpix.net as "Free Xmas Snowball Sprite").
+- **bevouliin.com** — Sword blade (`sword/long-sword.png`) and hotbar icon (`sword/short-sword.png`, packaged as `shot-sword.png`), from the [*Game Weapon - Long and Short Sword*](https://opengameart.org/content/game-weapon-long-and-short-sword) pack. Licensed under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). License details are also included at `sword/LICENSE-bevouliin-swords.txt`.
+- **Kenney** — Whirlwind slash arcs (`sword/vfx/slash_02.png`, `slash_03.png`, `slash_04.png`) from the [Particle Pack](https://kenney.nl/assets/particle-pack). Licensed under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The pack's license is also included at `sword/LICENSE-Kenney-Particle-Pack.txt`.
 
 ## Music
 
