@@ -14,6 +14,12 @@ extends Control
 @onready var sword_throw_cooldown_label: Label = %SwordThrowCooldownLabel
 @onready var sword_throw_key_label: Label = %SwordThrowKeyLabel
 @onready var sword_throw_lock_label: Label = %SwordThrowLockLabel
+@onready var sword_throw_combo_border: DashedBorder = %SwordThrowComboBorder
+@onready var sword_ultimate_icon: Sprite2D = %SwordUltimateIcon
+@onready var sword_ultimate_cooldown_shade: ColorRect = %SwordUltimateCooldownShade
+@onready var sword_ultimate_cooldown_label: Label = %SwordUltimateCooldownLabel
+@onready var sword_ultimate_key_label: Label = %SwordUltimateKeyLabel
+@onready var sword_ultimate_lock_label: Label = %SwordUltimateLockLabel
 
 var _last_level: int = 1
 var _sword_was_cooling: bool = false
@@ -23,6 +29,10 @@ var _sword_throw_unlocked: bool = false
 var _sword_throw_was_cooling: bool = false
 var _sword_throw_combo_ready: bool = false
 var _sword_throw_cooldown_material: ShaderMaterial
+var _sword_throw_tween: Tween
+var _sword_ultimate_unlocked: bool = false
+var _sword_ultimate_was_cooling: bool = false
+var _sword_ultimate_cooldown_material: ShaderMaterial
 
 const SWORD_LOCKED_MODULATE: Color = Color(0.45, 0.48, 0.56)
 const COMBO_READY_MODULATE: Color = Color(0.55, 0.85, 1.0)
@@ -31,9 +41,11 @@ const COMBO_READY_MODULATE: Color = Color(0.55, 0.85, 1.0)
 func _ready() -> void:
 	_sword_cooldown_material = sword_cooldown_shade.material as ShaderMaterial
 	_sword_throw_cooldown_material = sword_throw_cooldown_shade.material as ShaderMaterial
+	_sword_ultimate_cooldown_material = sword_ultimate_cooldown_shade.material as ShaderMaterial
 	_sword_unlocked = false
 	_sword_throw_unlocked = false
 	_sword_throw_combo_ready = false
+	_sword_ultimate_unlocked = false
 	sword_lock_label.visible = true
 	sword_key_label.visible = false
 	sword_icon.modulate = SWORD_LOCKED_MODULATE
@@ -42,6 +54,10 @@ func _ready() -> void:
 	sword_throw_key_label.visible = false
 	update_sword_throw_cooldown(0.0, 1.0)
 	_refresh_sword_throw_icon()
+	sword_ultimate_lock_label.visible = true
+	sword_ultimate_key_label.visible = false
+	sword_ultimate_icon.modulate = SWORD_LOCKED_MODULATE
+	update_sword_ultimate_cooldown(0.0, 1.0)
 
 
 func set_sword_unlocked(unlocked: bool) -> void:
@@ -116,19 +132,18 @@ func set_sword_throw_unlocked(unlocked: bool) -> void:
 	sword_throw_lock_label.visible = not unlocked
 	sword_throw_key_label.visible = unlocked
 
-	if unlocked:
-		_flash_sword_throw_unlocked()
-	else:
+	if not unlocked:
 		_sword_throw_was_cooling = false
 		_sword_throw_combo_ready = false
 
 	_refresh_sword_throw_icon()
+	if unlocked:
+		_flash_sword_throw_unlocked()
 
 
 func _flash_sword_throw_unlocked() -> void:
-	sword_throw_icon.modulate = Color(1.0, 0.85, 0.25)
-	var tween := create_tween()
-	tween.tween_property(sword_throw_icon, "modulate", Color.WHITE, 0.4)
+	# Even though W is now unlocked it stays gray until Q opens the combo.
+	_flash_sword_throw_icon(SWORD_LOCKED_MODULATE)
 
 
 func update_sword_throw_cooldown(remaining: float, total: float) -> void:
@@ -153,15 +168,74 @@ func set_sword_throw_combo(ready: bool) -> void:
 
 	_sword_throw_combo_ready = ready
 	_refresh_sword_throw_icon()
+	if ready and _sword_throw_unlocked and not _sword_throw_was_cooling:
+		_flash_sword_throw_icon(COMBO_READY_MODULATE)
+
+
+func _flash_sword_throw_icon(target_color: Color) -> void:
+	_kill_sword_throw_tween()
+	sword_throw_icon.modulate = Color(1.0, 0.85, 0.25)
+	_sword_throw_tween = create_tween()
+	_sword_throw_tween.tween_property(sword_throw_icon, "modulate", target_color, 0.35)
+
+
+func _kill_sword_throw_tween() -> void:
+	if _sword_throw_tween != null and _sword_throw_tween.is_valid():
+		_sword_throw_tween.kill()
+	_sword_throw_tween = null
 
 
 func _refresh_sword_throw_icon() -> void:
-	if not _sword_throw_unlocked or _sword_throw_was_cooling:
-		sword_throw_icon.modulate = SWORD_LOCKED_MODULATE
-	elif _sword_throw_combo_ready:
-		sword_throw_icon.modulate = COMBO_READY_MODULATE
+	_kill_sword_throw_tween()
+	# W is only lit while its combo window is open; otherwise it stays gray
+	# even after it has been unlocked.
+	var combo_active: bool = _sword_throw_unlocked and not _sword_throw_was_cooling and _sword_throw_combo_ready
+	sword_throw_icon.modulate = COMBO_READY_MODULATE if combo_active else SWORD_LOCKED_MODULATE
+	sword_throw_combo_border.visible = combo_active
+	sword_throw_key_label.modulate = Color.WHITE if combo_active else SWORD_LOCKED_MODULATE
+
+
+func set_sword_ultimate_unlocked(unlocked: bool) -> void:
+	if unlocked == _sword_ultimate_unlocked:
+		return
+
+	_sword_ultimate_unlocked = unlocked
+	sword_ultimate_lock_label.visible = not unlocked
+	sword_ultimate_key_label.visible = unlocked
+
+	if unlocked:
+		_flash_sword_ultimate_unlocked()
 	else:
-		sword_throw_icon.modulate = Color.WHITE
+		sword_ultimate_icon.modulate = SWORD_LOCKED_MODULATE
+		_sword_ultimate_was_cooling = false
+
+
+func _flash_sword_ultimate_unlocked() -> void:
+	sword_ultimate_icon.modulate = Color(1.0, 0.85, 0.25)
+	var tween := create_tween()
+	tween.tween_property(sword_ultimate_icon, "modulate", Color.WHITE, 0.4)
+
+
+func update_sword_ultimate_cooldown(remaining: float, total: float) -> void:
+	var cooling: bool = remaining > 0.0
+	var ratio: float = 0.0 if total <= 0.0 else clampf(remaining / total, 0.0, 1.0)
+	_sword_ultimate_cooldown_material.set_shader_parameter("remaining", ratio)
+	sword_ultimate_cooldown_shade.visible = cooling
+	sword_ultimate_cooldown_label.visible = cooling
+
+	if cooling:
+		sword_ultimate_cooldown_label.text = "%.1f" % (ceilf(remaining * 10.0) / 10.0)
+		sword_ultimate_icon.modulate = SWORD_LOCKED_MODULATE
+		_sword_ultimate_was_cooling = true
+	elif _sword_ultimate_was_cooling:
+		_sword_ultimate_was_cooling = false
+		_flash_sword_ultimate_ready()
+
+
+func _flash_sword_ultimate_ready() -> void:
+	sword_ultimate_icon.modulate = Color(1.0, 0.85, 0.25)
+	var tween := create_tween()
+	tween.tween_property(sword_ultimate_icon, "modulate", Color.WHITE, 0.4)
 
 
 func _flash_level_up() -> void:

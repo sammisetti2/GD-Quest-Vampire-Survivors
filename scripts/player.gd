@@ -18,11 +18,12 @@ const EXPERIENCE_PER_LEVEL: int = 6
 @onready var damage_taken: AudioStreamPlayer2D = $DamageTaken
 @onready var sword_spin: SwordSpin = $SwordSpin
 @onready var sword_throw: SwordThrow = $SwordThrow
+@onready var sword_ultimate: SwordUltimate = $SwordUltimate
 
 @export var Gun: Area2D
 
 var health: float = MAX_HEALTH
-var level: int = 10
+var level: int = 1
 var experience: int = 0
 var experience_to_next_level: int = EXPERIENCE_PER_LEVEL
 ## Last non-zero movement direction; the W combo ability throws in this direction.
@@ -36,6 +37,7 @@ func _ready() -> void:
 	sword_spin.spin_activated.connect(sword_throw.open_combo)
 	sword_spin.apply_player_level(level, MAX_LEVEL)
 	sword_throw.apply_player_level(level, MAX_LEVEL)
+	sword_ultimate.apply_player_level(level, MAX_LEVEL)
 
 func _process(delta: float) -> void:
 	passive_health_regen(delta)
@@ -81,6 +83,7 @@ func add_experience(amount: int) -> void:
 	if level > previous_level:
 		sword_spin.apply_player_level(level, MAX_LEVEL)
 		sword_throw.apply_player_level(level, MAX_LEVEL)
+		sword_ultimate.apply_player_level(level, MAX_LEVEL)
 		level_changed.emit(level)
 
 	experience_changed.emit(experience, experience_to_next_level, level)

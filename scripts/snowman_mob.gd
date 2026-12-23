@@ -37,7 +37,11 @@ func shoot() -> void:
 	var direction: Vector2 = global_position.direction_to(player.global_position)
 
 	var new_snowball: Area2D = SNOWBALL.instantiate()
-	get_tree().current_scene.add_child(new_snowball)
+	var game := get_tree().current_scene as Game
+	if game:
+		game.add_projectile(new_snowball)
+	else:
+		get_tree().current_scene.add_child(new_snowball)
 
 	new_snowball.global_position = global_position
 	# The projectile script moves along Vector2.RIGHT.rotated(rotation),

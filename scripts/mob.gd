@@ -38,8 +38,12 @@ func take_damage() -> void:
 
 func _die() -> void:
 	drop_health()
-	var smoke = SMOKE.instantiate()
-	get_parent().add_child(smoke)
+	var smoke := SMOKE.instantiate() as Node2D
+	var game := get_tree().current_scene as Game
+	if game:
+		game.add_effect(smoke)
+	else:
+		get_parent().add_child(smoke)
 	smoke.global_position = global_position
 
 	queue_free()

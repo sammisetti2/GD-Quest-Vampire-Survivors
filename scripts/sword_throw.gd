@@ -98,11 +98,11 @@ func _fire() -> void:
 	direction = direction.normalized()
 
 	var projectile := SWORD_PROJECTILE.instantiate() as Area2D
-	var game := get_tree().current_scene
+	var game := get_tree().current_scene as Game
 	if game == null:
 		projectile.queue_free()
 		return
 
-	game.add_child(projectile)
+	game.add_projectile(projectile)
 	projectile.global_position = global_position + direction * spawn_offset
 	projectile.rotation = direction.angle()

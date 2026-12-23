@@ -10,10 +10,14 @@ const SNOWMAN_SPAWN_INTERVAL: float = 30.0
 const SNOWMAN_SPAWN_INTERVAL_STEP: float = 3.0
 const SNOWMAN_SPAWN_INTERVAL_MIN: float = 18.0
 const SNOWMAN_LEVELS_PER_STEP: int = 2
+const MAX_SLIMES: int = 100
+const MAX_SNOWMEN: int = 8
 
 @onready var path_follow_2d: PathFollow2D = %PathFollow2D
 @onready var mobs: Node2D = $Mobs
 @onready var pickups: Node2D = $Pickups
+@onready var projectiles: Node2D = $Projectiles
+@onready var effects: Node2D = $Effects
 @onready var player: Player = $Player
 @onready var hud: GameHUD = $HUDLayer/HUD
 @onready var end_screen: CanvasLayer = $EndScreen
@@ -34,8 +38,11 @@ func _ready() -> void:
 	player.sword_throw.cooldown_changed.connect(hud.update_sword_throw_cooldown)
 	player.sword_throw.unlocked_changed.connect(hud.set_sword_throw_unlocked)
 	player.sword_throw.combo_changed.connect(hud.set_sword_throw_combo)
+	player.sword_ultimate.cooldown_changed.connect(hud.update_sword_ultimate_cooldown)
+	player.sword_ultimate.unlocked_changed.connect(hud.set_sword_ultimate_unlocked)
 	hud.set_sword_unlocked(player.sword_spin.unlocked)
 	hud.set_sword_throw_unlocked(player.sword_throw.unlocked)
+	hud.set_sword_ultimate_unlocked(player.sword_ultimate.unlocked)
 	_apply_snowman_spawn_interval(player.level)
 	hud.update_experience(player.experience, player.experience_to_next_level, player.level)
 	hud.update_time_left(survival_timer.time_left)
@@ -47,7 +54,9 @@ func _process(_delta: float) -> void:
 
 
 func spawn_mob(number: int) -> void:
-	for i in range(number, 0, -1):
+	var slimes_alive := _count_living(&"slimes")
+	var to_spawn: int = clampi(MAX_SLIMES - slimes_alive, 0, number)
+	for i in range(to_spawn, 0, -1):
 		var new_mob = MOB_SCENE.instantiate()
 		path_follow_2d.progress_ratio = randf()
 		mobs.add_child(new_mob)
@@ -55,6 +64,9 @@ func spawn_mob(number: int) -> void:
 
 
 func spawn_snowman() -> void:
+	if _count_living(&"snowmen") >= MAX_SNOWMEN:
+		return
+
 	#instantiating object from preloaded resource
 	#adding it to scenetree
 	var new_snowman = SNOWMAN_SCENE.instantiate()
@@ -64,6 +76,22 @@ func spawn_snowman() -> void:
 	#setting global position of new object on that position on path2d
 	path_follow_2d.progress_ratio = randf()
 	new_snowman.global_position = path_follow_2d.global_position
+
+
+func _count_living(group: StringName) -> int:
+	var count := 0
+	for node in get_tree().get_nodes_in_group(group):
+		if not node.is_queued_for_deletion():
+			count += 1
+	return count
+
+
+func add_projectile(projectile: Node2D) -> void:
+	projectiles.add_child(projectile)
+
+
+func add_effect(effect: Node2D) -> void:
+	effects.add_child(effect)
 
 
 func spawn_experience_pickup(experience_position: Vector2, amount: int) -> void:

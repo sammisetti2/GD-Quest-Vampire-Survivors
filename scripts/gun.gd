@@ -18,8 +18,11 @@ func get_nearest_enemy() -> CharacterBody2D:
 	var nearest: CharacterBody2D = null
 	var nearest_distance_squared : float = INF
 
-	for body in get_overlapping_bodies().filter(func(body) : return body is CharacterBody2D):
-		var enemy = body
+	for body in get_overlapping_bodies():
+		if not body is CharacterBody2D:
+			continue
+			
+		var enemy = body as CharacterBody2D
 
 		var distance_squared := global_position.distance_squared_to(enemy.global_position)
 		if distance_squared < nearest_distance_squared:
@@ -31,7 +34,11 @@ func get_nearest_enemy() -> CharacterBody2D:
 func shoot() -> void:
 	if target:
 		var new_bullet = BULLET.instantiate()
-		get_tree().current_scene.add_child(new_bullet)
+		var game := get_tree().current_scene as Game
+		if game:
+			game.add_projectile(new_bullet)
+		else:
+			get_tree().current_scene.add_child(new_bullet)
 
 		var target_distance_squared := global_position.distance_squared_to(target.global_position)
 		var muzzle_distance_squared := global_position.distance_squared_to(shooting_point.global_position)
@@ -50,7 +57,6 @@ func shoot() -> void:
 
 func increase_fire_rate() -> void:
 	timer.wait_time -= 0.07
-	print(timer.wait_time)
 
 func _on_timer_timeout() -> void:
 	shoot()

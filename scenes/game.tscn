@@ -73,6 +73,12 @@ y_sort_enabled = true
 [node name="Pickups" type="Node2D" parent="." unique_id=1912234597]
 y_sort_enabled = true
 
+[node name="Projectiles" type="Node2D" parent="." unique_id=56727729]
+z_index = 5
+
+[node name="Effects" type="Node2D" parent="." unique_id=418708205]
+z_index = 5
+
 [node name="MobSpawnTimer" type="Timer" parent="." unique_id=422290423]
 wait_time = 3.0
 autostart = true

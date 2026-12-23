@@ -6,7 +6,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_ma4te"]
 radius = 45.0
 
-[node name="Snowman Mob" type="CharacterBody2D" unique_id=1840678524]
+[node name="Snowman Mob" type="CharacterBody2D" unique_id=1840678524 groups=["snowmen"]]
 collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_sku6i")
